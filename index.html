@@ -31,9 +31,9 @@ h3{font-size:1.0625rem;font-weight:600}
 
 header,.portada,footer,.controles{padding-inline:var(--lado)}
 i{display:block;flex:none;width:1.75rem;height:1.75rem;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-header{display:flex;justify-content:space-between;gap:1.5rem;padding-block:1.75rem}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;padding-block:1.75rem}
 header>a{font-weight:600}
-nav{display:flex;gap:1.5rem}
+nav{display:flex;gap:1.5rem;background:var(--naranja);border-radius:99px;padding:.8rem 1.6rem}
 
 .portada{padding-block:clamp(5rem,15vh,9rem) clamp(4.5rem,12vh,7.5rem)}
 h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:500;line-height:1.06;letter-spacing:-.035em;max-width:13em;text-wrap:balance}
@@ -98,11 +98,10 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
   .rejilla.dos,ul.rejilla,footer .rejilla{grid-template-columns:minmax(0,1fr)}
   ul.rejilla{gap:1.4rem}
   .titulo p{margin-left:0;flex-basis:100%}
-  nav{gap:1rem}
   .barra p{flex-basis:100%}
   td:first-child{display:none}
 }
-@media (max-width:26rem){nav a:nth-child(2){display:none}}
+@media (max-width:34rem){nav{flex-basis:100%;justify-content:space-between;gap:.5rem;padding:.75rem 1.25rem;font-size:.9375rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
