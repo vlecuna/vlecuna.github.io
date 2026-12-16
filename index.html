@@ -47,7 +47,7 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:500;line-height:1.06;letter-sp
 .ventana{overflow-x:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ventana.viva{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ventana.viva:active{cursor:grabbing}
-.pista{display:flex;width:max-content;will-change:transform}
+.pista{display:flex;width:max-content;will-change:transform;transition:opacity .22s}
 .pista li{flex:none;width:clamp(8.5rem,14vw,11rem);display:grid;justify-items:center;gap:1.1rem;font-size:.9375rem;padding-block:.5rem}
 .pista img{width:clamp(44px,5vw,60px);height:clamp(44px,5vw,60px);pointer-events:none}
 .controles{display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:2rem}
@@ -221,15 +221,23 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
   });
   ventana.classList.add('viva');
 
-  let x = 0, meta = null, pausado = quieto, encima = false, arrastre = null, antes = 0;
+  let x = 0, meta = null, pausado = false, encima = false, arrastre = null, antes = 0, espera = 0;
   const ancho = () => pista.firstElementChild.offsetWidth;
   const rotulo = () => { $('pausa').textContent = pausado ? 'Reanudar' : 'Pausar'; };
+  // Sin animaciones en el sistema: cambia de posición con un fundido, sin deslizar
+  const cambiar = () => {
+    pista.style.opacity = 0;
+    setTimeout(() => { x = (Math.round(x / ancho()) + 1) * ancho(); pista.style.opacity = 1; }, 230);
+  };
   const mover = t => {
     const dt = Math.min(50, t - antes) / 1000; antes = t;
     if (meta !== null) {
       x += (meta - x) * Math.min(1, dt * 7);
       if (Math.abs(meta - x) < .5) { x = meta; meta = null; }
-    } else if (!pausado && !encima && !arrastre) x += 34 * dt;
+    } else if (!pausado && !encima && !arrastre) {
+      if (!quieto) x += 34 * dt;
+      else if ((espera += dt) > 2.4) { espera = 0; cambiar(); }
+    }
     const vuelta = ancho() * logos.length;
     pista.style.transform = 'translate3d(' + -(((x % vuelta) + vuelta) % vuelta) + 'px,0,0)';
     requestAnimationFrame(mover);
