@@ -33,7 +33,7 @@ header,.portada,footer,.controles{padding-inline:var(--lado)}
 i{display:block;flex:none;width:1.75rem;height:1.75rem;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;padding-block:1.75rem}
 header>a{font-weight:600}
-nav{display:flex;gap:1.5rem;background:var(--naranja);border-radius:99px;padding:.8rem 1.6rem}
+nav{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;background:var(--naranja);border-radius:1.7rem;padding:.8rem 1.6rem}
 
 .portada{padding-block:clamp(5rem,15vh,9rem) clamp(4.5rem,12vh,7.5rem)}
 h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:500;line-height:1.06;letter-spacing:-.035em;max-width:13em;text-wrap:balance}
@@ -58,7 +58,14 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:500;line-height:1.06;letter-sp
 
 /* Temas, separados por una barra negra */
 .tema{margin-inline:var(--lado);border-top:4px solid var(--negro);padding-block:1.75rem clamp(4rem,9vw,6rem)}
-#trabajo{margin-top:clamp(5rem,12vh,7.5rem)}
+#sobre{margin-top:clamp(5rem,12vh,7.5rem)}
+.intro{font-size:1.25rem;line-height:1.6;max-width:38em;margin-bottom:3rem}
+.enlaces{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin-top:1rem;font-size:.9375rem}
+.enlaces>*{display:flex;align-items:center;gap:.45rem}
+.enlaces a,.enlaces button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.enlaces a:hover,.enlaces button:hover{text-decoration-thickness:2px}
+.enlaces i{width:1.2rem;height:1.2rem}
+.proyectos .nombres{margin-top:.9rem;font-size:.9375rem;font-weight:600}
 .titulo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .85rem;margin-bottom:clamp(2.25rem,5vw,3.25rem)}
 .titulo i{width:2rem;height:2rem}
 .titulo h2{font-size:1.75rem}
@@ -74,8 +81,6 @@ footer{background:var(--negro);color:var(--menta);padding-block:clamp(3.5rem,9vh
 footer .rejilla{grid-template-columns:repeat(4,auto);justify-content:space-between}
 footer a{display:flex;align-items:center;gap:.7rem}
 footer .rejilla i{width:1.5rem;height:1.5rem}
-footer>p{margin-top:clamp(3rem,8vh,4.5rem);font-size:.9375rem}
-footer>p a{display:inline}
 
 /* Extracción de datos */
 .leido{width:fit-content;background:var(--naranja);box-shadow:0 0 0 3px var(--naranja);color:var(--negro);-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -95,13 +100,13 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
 
 @media (max-width:48rem){
   .rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 1.25rem}
-  .rejilla.dos,ul.rejilla,footer .rejilla{grid-template-columns:minmax(0,1fr)}
+  .rejilla.dos,.proyectos,ul.rejilla,footer .rejilla{grid-template-columns:minmax(0,1fr)}
   ul.rejilla{gap:1.4rem}
   .titulo p{margin-left:0;flex-basis:100%}
   .barra p{flex-basis:100%}
   td:first-child{display:none}
 }
-@media (max-width:34rem){nav{flex-basis:100%;justify-content:space-between;gap:.5rem;padding:.75rem 1.25rem;font-size:.9375rem}}
+@media (max-width:52rem){nav{flex-basis:100%;justify-content:center;gap:.35rem 1.25rem;padding:.8rem 1.25rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -109,7 +114,7 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
 
 <header>
   <a href="#inicio">Victor Lecuna</a>
-  <nav aria-label="Principal"><a href="#trabajo">Trabajo</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a></nav>
+  <nav aria-label="Principal"><a href="#sobre">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a></nav>
 </header>
 
 <main>
@@ -131,16 +136,44 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
     </div>
   </section>
 
-  <section class="tema" id="trabajo">
-    <div class="titulo"><i data-i="outline/briefcase"></i><h2>Trabajo</h2>
+  <section class="tema" id="sobre">
+    <div class="titulo"><i data-i="outline/user"></i><h2>Sobre mí</h2></div>
+    <p class="intro">Empecé a programar en 2020 con un curso de Python para principiantes. Al año siguiente publiqué mi primer scraper y en 2022 entré a Gregario como desarrollador. Desde entonces construyo y mantengo sistemas de extracción de datos, y en el día a día también me apoyo en Claude Code y agentes de IA.</p>
+    <ul class="rejilla">
+      <li><i data-i="outline/briefcase"></i><h3>Rol actual</h3>Python Developer en Gregario</li>
+      <li><i data-i="outline/calendar-stats"></i><h3>Trayectoria</h3>Más de cuatro años con sistemas en producción</li>
+      <li><i data-i="outline/target-arrow"></i><h3>Foco</h3>Ingeniería de datos y web scraping</li>
+    </ul>
+  </section>
+
+  <section class="tema" id="proyectos">
+    <div class="titulo"><i data-i="outline/folder-code"></i><h2>Proyectos</h2></div>
+    <div class="rejilla proyectos" id="repos">
+      <article><i data-i="outline/activity"></i><h3><span data-tipo="Proyecto" data-campo="Gregario">Monitoreo de scrapers</span></h3>
+        <p>Sistema que sigue las métricas clave de los scrapers de Gregario para detectar fallas temprano. Participé en su diseño y construcción.</p>
+        <ul class="nombres"><li>PostgreSQL</li><li>Docker</li><li>Grafana</li><li>Google Cloud</li></ul>
+        <div class="enlaces"><span><i data-i="outline/lock"></i>Código privado</span></div></article>
+      <article><i data-i="outline/robot"></i><h3><span data-tipo="Proyecto" data-campo="GitHub">Bot de ofertas de empleo</span></h3>
+        <p>Mi primer scraper publicado, de 2021 y hecho en colaboración. Lee una página de empleos y guarda cada oferta en un CSV con su enlace.</p>
+        <ul class="nombres"><li>Python</li><li>Requests</li><li>lxml</li><li>Pandas</li></ul>
+        <div class="enlaces"><a href="https://github.com/vlecuna/job_bot_ch"><i data-i="outline/code"></i>Código</a></div></article>
+      <article><i data-i="outline/app-window"></i><h3><span data-tipo="Proyecto" data-campo="GitHub">Este portafolio</span></h3>
+        <p>Una página que se lee a sí misma: marca sus propios datos, los pasa a una tabla y los descarga en CSV.</p>
+        <ul class="nombres"><li>HTML</li><li>JavaScript</li><li>GitHub Pages</li><li>Claude</li></ul>
+        <div class="enlaces"><a href="https://github.com/vlecuna/vlecuna.github.io"><i data-i="outline/code"></i>Código</a><button type="button" id="probar"><i data-i="outline/player-play"></i>Probar</button></div></article>
+    </div>
+  </section>
+
+  <section class="tema" id="experiencia">
+    <div class="titulo"><i data-i="outline/briefcase"></i><h2>Experiencia</h2>
       <p><span data-tipo="Experiencia" data-campo="Cargo">Python Developer</span> en <span data-tipo="Experiencia" data-campo="Empresa">Gregario</span>, <span data-tipo="Experiencia" data-campo="Periodo">julio de 2022 a hoy</span></p></div>
     <div class="rejilla dos">
       <div><i data-i="outline/arrows-split-2"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Scrapers asíncronos</span></h3>
         <p>Desarrollo y mantengo scrapers en Python. Celery reparte las tareas para que el sistema pueda escalar.</p></div>
       <div><i data-i="outline/adjustments-horizontal"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">La técnica que pide cada sitio</span></h3>
         <p>Elijo entre peticiones directas, Scrapy o un navegador automatizado según cómo entrega el contenido cada página.</p></div>
-      <div><i data-i="outline/activity"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Monitoreo</span></h3>
-        <p>Participé en el diseño y la construcción del sistema que detecta fallas temprano, con PostgreSQL, Docker y Grafana.</p></div>
+      <div><i data-i="outline/cloud-upload"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Despliegue en la nube</span></h3>
+        <p>Pongo en producción los scrapers y los servicios que los acompañan en Google Cloud Platform.</p></div>
       <div><i data-i="outline/checklist"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Buenas prácticas</span></h3>
         <p>Colaboro en estandarizar cómo el equipo desarrolla scrapers y servicios de backend.</p></div>
     </div>
@@ -174,14 +207,14 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
 </main>
 
 <footer id="contacto">
-  <div class="titulo"><i data-i="outline/messages"></i><h2>Contacto</h2></div>
+  <div class="titulo"><i data-i="outline/messages"></i><h2>Contacto</h2>
+    <p>¿Tienes un reto de datos, automatización o web scraping? Hablemos.</p></div>
   <ul class="rejilla">
     <li><a href="mailto:lecunavictor@gmail.com"><i data-i="outline/mail"></i><span data-tipo="Persona" data-campo="Correo">lecunavictor@gmail.com</span></a></li>
     <li><a href="tel:+56975370920"><i data-i="outline/phone"></i><span data-tipo="Persona" data-campo="Teléfono">+56 9 7537 0920</span></a></li>
     <li><a href="https://www.linkedin.com/in/victor-lecuna-2a14aa170"><i data-i="outline/brand-linkedin"></i><span data-tipo="Persona" data-campo="LinkedIn" data-valor="linkedin.com/in/victor-lecuna-2a14aa170">LinkedIn</span></a></li>
     <li><a href="https://github.com/vlecuna"><i data-i="outline/brand-github"></i><span data-tipo="Persona" data-campo="GitHub" data-valor="github.com/vlecuna">GitHub</span></a></li>
   </ul>
-  <p><a href="https://github.com/vlecuna/vlecuna.github.io">Código de este sitio</a></p>
 </footer>
 
 <section class="panel" id="panel" aria-labelledby="estado" hidden>
@@ -224,6 +257,29 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
     caja.append(icono(crear('i'), 'outline/' + dibujo), crear('h3', { textContent: etapa }), ul);
     $('lista').append(caja);
   });
+
+  // Proyectos: suma los repositorios públicos que tengan el tema "portafolio" en GitHub
+  const enlace = (href, dibujo, texto) => {
+    const a = crear('a', { href });
+    a.append(icono(crear('i'), 'outline/' + dibujo), texto);
+    return a;
+  };
+  fetch('https://api.github.com/users/vlecuna/repos?sort=pushed&per_page=100')
+    .then(r => r.ok ? r.json() : [])
+    .then(repos => $('repos').prepend(...repos.filter(r => !r.fork && (r.topics || []).includes('portafolio')).map(r => {
+      const caja = crear('article'), titulo = crear('h3'), ul = crear('ul', { className: 'nombres' }), pie = crear('div', { className: 'enlaces' });
+      const nombre = r.name.replace(/[-_]+/g, ' ');
+      const dato = crear('span', { textContent: nombre[0].toUpperCase() + nombre.slice(1) });
+      dato.dataset.tipo = 'Proyecto'; dato.dataset.campo = 'GitHub';
+      titulo.append(dato);
+      [r.language, ...r.topics.filter(t => t !== 'portafolio' && t !== (r.language || '').toLowerCase())].filter(Boolean).slice(0, 5)
+        .forEach(t => ul.append(crear('li', { textContent: t })));
+      pie.append(enlace(r.html_url, 'code', 'Código'));
+      if (/^https:\/\//.test(r.homepage || '')) pie.append(enlace(r.homepage, 'external-link', 'Demo'));
+      caja.append(icono(crear('i'), 'outline/folder-code'), titulo, crear('p', { textContent: r.description || '' }), ul, pie);
+      return caja;
+    })))
+    .catch(() => {});
 
   // Carrusel: avanza solo, se arrastra y tiene flechas y pausa
   const logos = [['python', 'Python'], ['apacheairflow', 'Airflow'], ['googlebigquery', 'BigQuery'], ['postgresql', 'PostgreSQL'],
@@ -357,7 +413,7 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
     if (foco) $('extraer').focus({ preventScroll: true });
   }
 
-  $('extraer').onclick = abrir;
+  $('extraer').onclick = $('probar').onclick = abrir;
   $('cerrar').onclick = () => cerrar();
   $('csv').onclick = () => {
     const filas = [['tipo', 'campo', 'valor'], ...visibles().map(d => [d.tipo, d.campo, d.valor])];
