@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Lecuna, desarrollador Python en ingeniería de datos</title>
-<meta name="description" content="Desarrollador Python en Santiago de Chile. Construyo y mantengo sistemas de extracción de datos en producción.">
+<meta name="description" content="Desarrollador Python. Construyo y mantengo sistemas de extracción de datos en producción.">
 <link rel="canonical" href="https://vlecuna.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vlecuna.github.io/">
@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h2{font-size:1.5rem;font-weight:500;line-height:1.25;letter-spacing:-.015em}
 h3{font-size:1.0625rem;font-weight:600}
 
-header,.portada,.fila,footer,.controles{padding-inline:var(--lado)}
+header,.portada,footer,.controles{padding-inline:var(--lado)}
+i{display:block;flex:none;width:1.75rem;height:1.75rem;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 header{display:flex;justify-content:space-between;gap:1.5rem;padding-block:1.75rem}
 header>a{font-weight:600}
 nav{display:flex;gap:1.5rem}
@@ -53,24 +54,31 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:500;line-height:1.06;letter-sp
 .controles{display:flex;justify-content:center;align-items:center;gap:.5rem;margin-top:2rem}
 .controles button{min-width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:99px}
 .controles button:hover{background:var(--negro);color:var(--menta)}
-.controles #pausa{width:6.5rem;font-size:.9375rem}
-.controles svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.controles i{width:1.375rem;height:1.375rem}
 
-.fila{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1.5rem 2rem;padding-block:clamp(2.75rem,5vw,3.75rem)}
-#trabajo{padding-top:clamp(6rem,14vh,9rem)}
-.tareas{display:grid;gap:1.75rem;margin-top:2.25rem;max-width:37em}
-.nota{margin-top:2.25rem}
-.lista{display:grid;gap:.9rem}
-.lista>li{display:grid;grid-template-columns:11rem 1fr;gap:.1rem 1.5rem}
-.lista ul{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem}
-.lista ul,.lista strong{font-weight:600}
+/* Temas, separados por una barra negra */
+.tema{margin-inline:var(--lado);border-top:4px solid var(--negro);padding-block:1.75rem clamp(4rem,9vw,6rem)}
+#trabajo{margin-top:clamp(5rem,12vh,7.5rem)}
+.titulo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .85rem;margin-bottom:clamp(2.25rem,5vw,3.25rem)}
+.titulo i{width:2rem;height:2rem}
+.titulo h2{font-size:1.75rem}
+.titulo p{margin-left:auto}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.75rem 2.5rem}
+.rejilla.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+i+h3{margin-top:.85rem}
+.rejilla.dos p{max-width:30em}
+.nombres{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin-top:.15rem}
+.nota{margin-top:2.75rem}
 
-footer{background:var(--negro);color:var(--menta);padding-block:clamp(4.5rem,12vh,7rem) 3rem;margin-top:clamp(3rem,8vh,5rem)}
-.correo{display:inline-block;font-size:clamp(1.45rem,5vw,3.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.2;margin-top:1rem}
-footer ul{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:clamp(3rem,9vh,5rem)}
+footer{background:var(--negro);color:var(--menta);padding-block:clamp(3.5rem,9vh,5rem) 2.5rem}
+footer .rejilla{grid-template-columns:repeat(4,auto);justify-content:space-between}
+footer a{display:flex;align-items:center;gap:.7rem}
+footer .rejilla i{width:1.5rem;height:1.5rem}
+footer>p{margin-top:clamp(3rem,8vh,4.5rem);font-size:.9375rem}
+footer>p a{display:inline}
 
 /* Extracción de datos */
-.leido{background:var(--naranja);box-shadow:0 0 0 3px var(--naranja);color:var(--negro);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.leido{width:fit-content;background:var(--naranja);box-shadow:0 0 0 3px var(--naranja);color:var(--negro);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .senalado{outline:2px solid currentColor;outline-offset:5px}
 .panel{position:fixed;inset:auto 0 0;height:var(--panel);background:var(--menta);border-top:1px solid var(--negro);display:flex;flex-direction:column;z-index:5;font-size:.9375rem}
 .panel[hidden]{display:none}
@@ -86,9 +94,11 @@ td button{padding:.2rem 0;text-align:left}
 td button:hover{text-decoration:underline;text-underline-offset:.25em}
 
 @media (max-width:48rem){
-  .fila{grid-template-columns:minmax(0,1fr)}
+  .rejilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 1.25rem}
+  .rejilla.dos,ul.rejilla,footer .rejilla{grid-template-columns:minmax(0,1fr)}
+  ul.rejilla{gap:1.4rem}
+  .titulo p{margin-left:0;flex-basis:100%}
   nav{gap:1rem}
-  .lista>li{grid-template-columns:minmax(0,1fr)}
   .barra p{flex-basis:100%}
   td:first-child{display:none}
 }
@@ -106,7 +116,7 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
 <main>
   <section class="portada" id="inicio">
     <h1>Convierto páginas web en datos listos para consultar</h1>
-    <p>Soy <span data-tipo="Persona" data-campo="Nombre">Victor Lecuna</span>, desarrollador Python en <span data-tipo="Persona" data-campo="Ciudad">Santiago de Chile</span>. Desde 2022 trabajo con sistemas de extracción en producción, con foco en <span data-tipo="Persona" data-campo="Especialidad">ingeniería de datos</span>.</p>
+    <p>Soy <span data-tipo="Persona" data-campo="Nombre">Victor Lecuna</span>, desarrollador Python. Desde 2022 trabajo con sistemas de extracción en producción, con foco en <span data-tipo="Persona" data-campo="Especialidad">ingeniería de datos</span>.</p>
     <div class="acciones">
       <a class="principal" href="mailto:lecunavictor@gmail.com">Escríbeme</a>
       <button type="button" id="extraer" aria-expanded="false" aria-controls="panel">Extraer los datos de esta página</button>
@@ -116,60 +126,63 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
   <section aria-roledescription="carrusel" aria-label="Tecnologías principales">
     <div class="ventana" id="ventana"><ul class="pista" id="pista"></ul></div>
     <div class="controles">
-      <button type="button" id="antes" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" id="pausa">Pausar</button>
-      <button type="button" id="despues" aria-label="Siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" id="antes" aria-label="Anteriores"><i data-i="outline/chevron-left"></i></button>
+      <button type="button" id="pausa"><i></i></button>
+      <button type="button" id="despues" aria-label="Siguientes"><i data-i="outline/chevron-right"></i></button>
     </div>
   </section>
 
-  <section class="fila" id="trabajo">
-    <h2>Trabajo</h2>
-    <div>
-      <p><span data-tipo="Experiencia" data-campo="Cargo">Python Developer</span> en <span data-tipo="Experiencia" data-campo="Empresa">Gregario</span>, <span data-tipo="Experiencia" data-campo="Periodo">julio de 2022 a hoy</span></p>
-      <div class="tareas">
-        <div><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Scrapers asíncronos</span></h3>
-          <p>Desarrollo y mantengo scrapers en Python. Celery reparte las tareas para que el sistema pueda escalar.</p></div>
-        <div><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">La técnica que pide cada sitio</span></h3>
-          <p>Elijo entre peticiones directas, Scrapy o un navegador automatizado según cómo entrega el contenido cada página.</p></div>
-        <div><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Monitoreo</span></h3>
-          <p>Participé en el diseño y la construcción del sistema que detecta fallas temprano, con PostgreSQL, Docker y Grafana.</p></div>
-        <div><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Buenas prácticas</span></h3>
-          <p>Colaboro en estandarizar cómo el equipo desarrolla scrapers y servicios de backend.</p></div>
-      </div>
-      <p class="nota">Por confidencialidad no nombro clientes ni fuentes.</p>
+  <section class="tema" id="trabajo">
+    <div class="titulo"><i data-i="outline/briefcase"></i><h2>Trabajo</h2>
+      <p><span data-tipo="Experiencia" data-campo="Cargo">Python Developer</span> en <span data-tipo="Experiencia" data-campo="Empresa">Gregario</span>, <span data-tipo="Experiencia" data-campo="Periodo">julio de 2022 a hoy</span></p></div>
+    <div class="rejilla dos">
+      <div><i data-i="outline/arrows-split-2"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Scrapers asíncronos</span></h3>
+        <p>Desarrollo y mantengo scrapers en Python. Celery reparte las tareas para que el sistema pueda escalar.</p></div>
+      <div><i data-i="outline/adjustments-horizontal"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">La técnica que pide cada sitio</span></h3>
+        <p>Elijo entre peticiones directas, Scrapy o un navegador automatizado según cómo entrega el contenido cada página.</p></div>
+      <div><i data-i="outline/activity"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Monitoreo</span></h3>
+        <p>Participé en el diseño y la construcción del sistema que detecta fallas temprano, con PostgreSQL, Docker y Grafana.</p></div>
+      <div><i data-i="outline/checklist"></i><h3><span data-tipo="Experiencia" data-campo="Responsabilidad">Buenas prácticas</span></h3>
+        <p>Colaboro en estandarizar cómo el equipo desarrolla scrapers y servicios de backend.</p></div>
     </div>
+    <p class="nota">Por confidencialidad no nombro clientes ni fuentes.</p>
   </section>
 
-  <section class="fila" id="herramientas">
-    <h2>Herramientas</h2>
-    <ul class="lista" id="lista"></ul>
+  <section class="tema" id="herramientas">
+    <div class="titulo"><i data-i="outline/tools"></i><h2>Herramientas</h2></div>
+    <div class="rejilla" id="lista"></div>
   </section>
 
-  <section class="fila">
-    <h2>Formación</h2>
-    <ul class="lista">
-      <li><span>2023</span><span><strong data-tipo="Formación" data-campo="Platzi">Fundamentos de Bases de Datos</strong>, Platzi</span></li>
-      <li><span>2023</span><span><strong data-tipo="Formación" data-campo="Platzi">Introducción al Desarrollo Backend</strong>, Platzi</span></li>
-      <li><span>2022</span><span><strong data-tipo="Formación" data-campo="Udemy">Web Scraping en Python</strong>, Udemy</span></li>
-      <li><span>2021–2022</span><span><strong data-tipo="Formación" data-campo="EducaciónIT">Python Programming</strong>, EducaciónIT</span></li>
-      <li><span>2020–2021</span><span><strong data-tipo="Formación" data-campo="EducaciónIT">Python para no programadores</strong>, EducaciónIT</span></li>
+  <section class="tema">
+    <div class="titulo"><i data-i="outline/school"></i><h2>Formación</h2></div>
+    <ul class="rejilla">
+      <li><h3 data-tipo="Formación" data-campo="Platzi">Fundamentos de Bases de Datos</h3>Platzi, 2023</li>
+      <li><h3 data-tipo="Formación" data-campo="Platzi">Introducción al Desarrollo Backend</h3>Platzi, 2023</li>
+      <li><h3 data-tipo="Formación" data-campo="Udemy">Web Scraping en Python</h3>Udemy, 2022</li>
+      <li><h3 data-tipo="Formación" data-campo="EducaciónIT">Python Programming</h3>EducaciónIT, 2021–2022</li>
+      <li><h3 data-tipo="Formación" data-campo="EducaciónIT">Python para no programadores</h3>EducaciónIT, 2020–2021</li>
     </ul>
   </section>
 
-  <section class="fila">
-    <h2>Idiomas</h2>
-    <p><span data-tipo="Formación" data-campo="Idioma">Español nativo</span>, <span data-tipo="Formación" data-campo="Idioma">portugués avanzado</span>, <span data-tipo="Formación" data-campo="Idioma">inglés básico</span></p>
+  <section class="tema">
+    <div class="titulo"><i data-i="outline/language"></i><h2>Idiomas</h2></div>
+    <ul class="rejilla">
+      <li data-tipo="Formación" data-campo="Idioma" data-valor="Español nativo"><h3>Español</h3>Nativo</li>
+      <li data-tipo="Formación" data-campo="Idioma" data-valor="Portugués avanzado"><h3>Portugués</h3>Avanzado</li>
+      <li data-tipo="Formación" data-campo="Idioma" data-valor="Inglés básico"><h3>Inglés</h3>Básico</li>
+    </ul>
   </section>
 </main>
 
 <footer id="contacto">
-  <h2>Contacto</h2>
-  <a class="correo" href="mailto:lecunavictor@gmail.com"><span data-tipo="Persona" data-campo="Correo">lecunavictor@gmail.com</span></a>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/victor-lecuna-2a14aa170" data-tipo="Persona" data-campo="LinkedIn" data-valor="linkedin.com/in/victor-lecuna-2a14aa170">LinkedIn</a></li>
-    <li><a href="https://github.com/vlecuna" data-tipo="Persona" data-campo="GitHub" data-valor="github.com/vlecuna">GitHub</a></li>
-    <li><a href="https://github.com/vlecuna/vlecuna.github.io">Código de este sitio</a></li>
+  <div class="titulo"><i data-i="outline/messages"></i><h2>Contacto</h2></div>
+  <ul class="rejilla">
+    <li><a href="mailto:lecunavictor@gmail.com"><i data-i="outline/mail"></i><span data-tipo="Persona" data-campo="Correo">lecunavictor@gmail.com</span></a></li>
+    <li><a href="tel:+56975370920"><i data-i="outline/phone"></i><span data-tipo="Persona" data-campo="Teléfono">+56 9 7537 0920</span></a></li>
+    <li><a href="https://www.linkedin.com/in/victor-lecuna-2a14aa170"><i data-i="outline/brand-linkedin"></i><span data-tipo="Persona" data-campo="LinkedIn" data-valor="linkedin.com/in/victor-lecuna-2a14aa170">LinkedIn</span></a></li>
+    <li><a href="https://github.com/vlecuna"><i data-i="outline/brand-github"></i><span data-tipo="Persona" data-campo="GitHub" data-valor="github.com/vlecuna">GitHub</span></a></li>
   </ul>
+  <p><a href="https://github.com/vlecuna/vlecuna.github.io">Código de este sitio</a></p>
 </footer>
 
 <section class="panel" id="panel" aria-labelledby="estado" hidden>
@@ -188,25 +201,30 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
   const crear = (etiqueta, props) => Object.assign(document.createElement(etiqueta), props);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Herramientas, según el paso del dato
-  const etapas = {
-    'Extraer': ['Scrapy', 'Playwright', 'Selenium', 'Httpx', 'BeautifulSoup'],
-    'Orquestar': ['Airflow', 'Celery', 'Redis'],
-    'Guardar': ['PostgreSQL', 'BigQuery', 'MySQL'],
-    'Desplegar': ['Google Cloud', 'Docker', 'Linux'],
-    'Monitorear': ['Grafana'],
-    'Desarrollar': ['Python', 'SQL', 'Bash', 'Django', 'Git', 'Claude Code']
+  // Iconos de Tabler: toman el color del texto
+  const icono = (el, nombre) => {
+    el.style.setProperty('--i', 'url(https://cdn.jsdelivr.net/npm/@tabler/icons@3.59.0/icons/' + nombre + '.svg)');
+    return el;
   };
-  for (const [etapa, nombres] of Object.entries(etapas)) {
-    const li = crear('li'), ul = crear('ul');
+  document.querySelectorAll('[data-i]').forEach(el => icono(el, el.dataset.i));
+
+  // Herramientas, según el paso del dato
+  [['Extraer', 'world-download', ['Scrapy', 'Playwright', 'Selenium', 'Httpx', 'BeautifulSoup']],
+    ['Orquestar', 'route', ['Airflow', 'Celery', 'Redis']],
+    ['Guardar', 'database', ['PostgreSQL', 'BigQuery', 'MySQL']],
+    ['Desplegar', 'cloud-upload', ['Google Cloud', 'Docker', 'Linux']],
+    ['Monitorear', 'activity', ['Grafana']],
+    ['Desarrollar', 'terminal-2', ['Python', 'SQL', 'Bash', 'Django', 'Git', 'Claude Code']]
+  ].forEach(([etapa, dibujo, nombres]) => {
+    const caja = crear('div'), ul = crear('ul', { className: 'nombres' });
     nombres.forEach(n => {
       const h = crear('li', { textContent: n });
       h.dataset.tipo = 'Herramienta'; h.dataset.campo = etapa;
       ul.append(h);
     });
-    li.append(crear('span', { textContent: etapa }), ul);
-    $('lista').append(li);
-  }
+    caja.append(icono(crear('i'), 'outline/' + dibujo), crear('h3', { textContent: etapa }), ul);
+    $('lista').append(caja);
+  });
 
   // Carrusel: avanza solo, se arrastra y tiene flechas y pausa
   const logos = [['python', 'Python'], ['apacheairflow', 'Airflow'], ['googlebigquery', 'BigQuery'], ['postgresql', 'PostgreSQL'],
@@ -223,7 +241,11 @@ td button:hover{text-decoration:underline;text-underline-offset:.25em}
 
   let x = 0, meta = null, pausado = false, encima = false, arrastre = null, antes = 0, espera = 0;
   const ancho = () => pista.firstElementChild.offsetWidth;
-  const rotulo = () => { $('pausa').textContent = pausado ? 'Reanudar' : 'Pausar'; };
+  const rotulo = () => {
+    icono($('pausa').firstElementChild, pausado ? 'filled/player-play' : 'filled/player-pause');
+    $('pausa').setAttribute('aria-label', pausado ? 'Reanudar' : 'Pausar');
+    $('pausa').title = pausado ? 'Reanudar' : 'Pausar';
+  };
   // Sin animaciones en el sistema: cambia de posición con un fundido, sin deslizar
   const cambiar = () => {
     pista.style.opacity = 0;
